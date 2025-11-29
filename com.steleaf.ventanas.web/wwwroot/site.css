@@ -1,0 +1,134 @@
+:root {
+  --bg: #0f1720;
+  --panel: #071019; /* darker panel */
+  --muted: #8b98a3;
+  --text: #e6eef6;
+  --accent: #60a5fa;
+  --row: #08121a;
+  --border: rgba(255,255,255,0.06);
+}
+
+/* Light theme overrides when body has .light-theme */
+.light-theme {
+  --bg: #f6f7fb;
+  --panel: #ffffff;
+  --muted: #6b7280;
+  --text: #0f1720;
+  --accent: #2563eb;
+  --row: #ffffff;
+  --border: rgba(15,23,32,0.06);
+}
+
+/* Base page */
+body {
+  font-family: Segoe UI, Arial, sans-serif;
+  margin: 8px; /* reduced margin */
+  background: linear-gradient(180deg, var(--bg), #081021);
+  color: var(--text);
+}
+
+/* Status */
+#status { color: #7ee787 }
+
+/* Table container */
+.table-container { overflow-x: auto; background: transparent; padding: 4px 0 } /* reduced padding */
+#grid { width:100%; border-collapse: collapse; min-width: 360px; border-radius:6px; }
+#grid thead th { text-align: left; background: rgba(255,255,255,0.02); padding: 6px; color: var(--muted); border-bottom: 1px solid rgba(255,255,255,0.04) } /* reduced padding */
+#grid tbody tr { background: transparent }
+#grid td { padding: 6px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.03); color: var(--text) } /* reduced padding */
+
+/* Use a dark panel background for the table area */
+.table { background-color: var(--panel) !important; border: 1px solid rgba(255,255,255,0.04) !important; border-radius:6px; }
+.table td, .table th { background: transparent !important; }
+
+.process-block { display:flex; flex-direction:column; min-width:0 }
+.process-block .process-name { font-weight:600; color:var(--text); margin-bottom:2px }
+.process-block .title { font-size:0.9rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:420px }
+
+.icon-wrap { display:inline-flex; align-items:center; justify-content:center }
+
+#grid tr:hover td { background: rgba(255,255,255,0.02) }
+
+/* Buttons: integrate with Bulma look but adapt for dark theme */
+.button.is-light {
+  background: rgba(255,255,255,0.02) !important;
+  border: 1px solid rgba(255,255,255,0.04) !important;
+  color: var(--text) !important;
+}
+.button.is-light:hover {
+  background: rgba(255,255,255,0.04) !important;
+}
+
+.button.is-primary {
+  background: linear-gradient(180deg, var(--accent), #3b82f6) !important;
+  border: none !important;
+  color: #041027 !important;
+}
+.button.is-primary .icon { color: #041027 }
+
+/* Vertical controls layout */
+.vertical-controls { display:flex; flex-direction:column; gap:4px; align-items:center } /* reduced gap */
+.vertical-controls .button { width:28px; height:24px; padding:2px; display:flex; align-items:center; justify-content:center } /* smaller buttons */
+.vertical-controls .icon { color: var(--muted) }
+
+/* Small responsive tweaks */
+@media (max-width:900px) {
+  #grid thead th:nth-child(1), #grid td:nth-child(1) { width:48px }
+  .process-block .title { max-width:240px }
+}
+
+@media (max-width:600px) {
+  body { margin: 6px }
+  #grid td { padding:6px }
+  .process-block .title { font-size:0.82rem; max-width:120px }
+}
+
+/* --- Dark theme overrides to better integrate Bulma --- */
+html, body {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+/* Make Bulma table fit the dark look */
+.table {
+  background: var(--panel) !important;
+  color: var(--text);
+}
+.table thead th {
+  background: rgba(255,255,255,0.02) !important;
+  color: var(--muted) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.04) !important;
+}
+.table tbody tr {
+  background: transparent;
+}
+.table.is-striped tbody tr:nth-child(odd) {
+  background: rgba(255,255,255,0.01);
+}
+.table.is-hoverable tbody tr:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+/* Adjust Bulma buttons for dark */
+.button { border-radius: 6px; }
+.button .icon { color: var(--muted); }
+.button.is-primary { background: linear-gradient(180deg, var(--accent), #3b82f6) !important; color: #041027 !important; }
+.button.is-light { background: rgba(255,255,255,0.03) !important; border: 1px solid rgba(255,255,255,0.06) !important; color: var(--text) !important; }
+
+/* Inputs, selects, etc. */
+.input, .textarea, .select select { background-color: rgba(255,255,255,0.03); color: var(--text); border: 1px solid rgba(255,255,255,0.06); }
+
+/* Cards/panels */
+.card, .box, .panel { background-color: var(--panel); border: 1px solid var(--border); color: var(--text); }
+
+/* Ensure icons and text have sufficient contrast */
+.fa, .fas, .far, .fab { color: var(--text) !important; }
+
+/* Make icons inside buttons high-contrast (white) */
+.button .icon, .button .icon i, .button .icon svg { color: var(--text) !important; }
+
+/* Link colors */
+a, a:hover { color: var(--accent); }
+
+/* Small utility */
+.has-text-success { color: #7ee787 !important }

@@ -1,0 +1,129 @@
+﻿/* use border-box globally to avoid overflow from padding/borders */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap');
+/* Page background */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #05040a; /* darker midnight/navy */
+    color: #bdbdbd; /* grigetto (medium gray) */
+    font-family: 'Ubuntu', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    padding: 10px;
+}
+
+/* Core grid-row: horizontal layout using Flexbox */
+.grid-row {
+    display: flex;
+    width: 100%;
+    justify-content: flex-start; /* use flex-start when children take up space via flex */
+    gap: 5px; /* optional spacing between cells */
+    align-items: center; /* vertically center the cells */
+    border-radius: 8px; /* rounded corners */
+    overflow: hidden; /* clip children to rounded corners */
+    padding: 6px; /* inner spacing so rounded border is visible */
+    border: 1px solid grey; /* subtle border */
+    margin-bottom: 10px; /* space between rows */
+}
+
+.grid-row:last-child {
+    margin-bottom: 0;
+}
+
+    /* default: children size to their content and do not grow */
+    .grid-row > * {
+        flex: 0 0 auto; /* size to content, don't grow */
+        min-width: 0; /* prevents overflowing when content is long */
+    }
+
+/* make the middle cell expand to fill remaining space */
+.cell-2 {
+    flex: 1 1 auto; /* can grow and shrink, fills remaining space */
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden; /* ensure children can be clipped for ellipsis */
+}
+
+/* make process-name bold */
+.cell-2 .process-name {
+    font-weight: 700;
+}
+
+/* truncate overflowing text with ellipsis */
+.cell-2 .process-name,
+.cell-2 .title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cell-4 {
+    padding-right: 5px;
+}
+
+.cell-3 {
+}
+
+.monitor-button {
+    -webkit-appearance: none;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 0.9rem; /* increased vertical padding for taller buttons */
+    font-size: 0.95rem; /* slightly larger text */
+    font-weight: 600;
+    line-height: 1;
+    border: none;
+    border-radius: 6px; /* a bit rounder */
+    color: #fff;
+    background-color: #4a4a4a; /* fallback */
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.06s ease;
+    box-shadow: none; /* flat */
+}
+
+.monitor-button:hover,
+.monitor-button:focus {
+    filter: brightness(0.95);
+    transform: translateY(-1px);
+}
+
+.monitor-button:active {
+    transform: translateY(0);
+}
+
+/* Colored variants by position (first, second, third...) */
+.cell-3 > .monitor-button:nth-child(1) {
+    background-color: #00d1b2;
+}
+/* success/green */
+.cell-3 > .monitor-button:nth-child(2) {
+    background-color: #3273dc;
+}
+/* primary/blue */
+.cell-3 > .monitor-button:nth-child(3) {
+    background-color: #ffdd57;
+    color: #111;
+}
+/* warning/yellow */
+.cell-3 > .monitor-button:nth-child(4) {
+    background-color: #ff3860;
+}
+/* danger/pink/red */
+
+/* small spacing for the buttons in cell-3 */
+.cell-3 > .monitor-button {
+    margin-right: 4px;
+}
+
+.cell-3 > .monitor-button:last-child {
+    margin-right: 0;
+}
